@@ -26,7 +26,7 @@ gaki-steam-vent = { git = "https://github.com/Gigas002/gaki", branch = "master",
 gaki-steam-vent-proto = { git = "https://github.com/Gigas002/gaki", branch = "master", version = "0.3" }
 
 clap = { version = "4", features = ["derive"] }
-dirs = "6"
+dirs = "7"
 libloading = "0.9"
 qrcode = { version = "0.15", default-features = false }
 ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
