@@ -7,7 +7,6 @@ fn meter(value: u32, max: u32) -> Meter {
         label: "Count".into(),
         value,
         max,
-        at_limit: false,
     }
 }
 
@@ -39,16 +38,4 @@ fn draws_label_bar_and_numbers() {
 #[test]
 fn without_room_for_the_bar_shows_label_and_numbers() {
     assert_eq!(line(&meter(5, 10), 11), "Count 5/10 ");
-}
-
-#[test]
-fn a_value_at_its_limit_is_styled_so() {
-    let m = Meter {
-        at_limit: true,
-        ..meter(10, 10)
-    };
-    let area = Rect::new(0, 0, 20, 1);
-    let mut buf = Buffer::empty(area);
-    m.render(area, &mut buf);
-    assert_eq!(buf[(19, 0)].fg, theme::limit().fg.unwrap());
 }

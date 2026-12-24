@@ -26,12 +26,32 @@ pub fn bar() -> Style {
     Style::new().fg(Color::Gray)
 }
 
-/// A value at its limit.
-pub fn limit() -> Style {
-    Style::new().fg(Color::Red)
-}
-
 /// Borders of panels and dialogs.
 pub fn border() -> Style {
     Style::new().fg(Color::DarkGray)
+}
+
+/// Something done: an unlocked achievement.
+pub fn done() -> Style {
+    Style::new().fg(Color::Green)
+}
+
+/// Something chosen for what comes next.
+pub fn chosen() -> Style {
+    Style::new().fg(Color::Yellow).add_modifier(Modifier::BOLD)
+}
+
+/// A failure, or something that can't be done.
+pub fn error() -> Style {
+    Style::new().fg(Color::Red)
+}
+
+/// The row the cursor is on.
+pub fn cursor() -> Style {
+    Style::new().add_modifier(Modifier::REVERSED)
+}
+
+/// A QR code: black on white whatever the terminal's own colours are, or it can't be scanned.
+pub fn code() -> Style {
+    Style::new().fg(Color::Black).bg(Color::White)
 }

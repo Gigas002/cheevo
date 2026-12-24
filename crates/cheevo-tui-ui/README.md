@@ -16,7 +16,8 @@ Three levels, each built only from those below it (docs/ARCHITECTURE.md §4.1):
 | atoms | `atoms::hint` | one key hint, `q quit`; greyed out when the key can't be used |
 | | `atoms::meter` | a labelled bar in a range: `Count ███████░░░ 7/10` |
 | molecules | `molecules::hints` | the hints line: hints in a row, dropped whole when there is no room |
+| | `molecules::list` | rows with a mark, a text, a note and a right edge, scrolling with the cursor |
+| | `molecules::dialog` | a question in a box over the screen, with the keys that answer it |
 
-Anything bigger knows the domain (a panel showing the counter): it is a widget in the
-frontend, built from these. Paths name the level (`cheevo_tui_ui::atoms::meter::Meter`); the
+Anything that knows the domain is a widget or a screen in the frontend, built from these. Paths name the level (`cheevo_tui_ui::atoms::meter::Meter`); the
 crate root re-exports nothing.

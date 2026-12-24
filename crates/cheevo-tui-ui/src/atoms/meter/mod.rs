@@ -3,7 +3,6 @@
 
 use ratatui::buffer::Buffer;
 use ratatui::layout::Rect;
-use ratatui::style::Style;
 use ratatui::text::{Line, Span};
 use ratatui::widgets::Widget;
 
@@ -21,8 +20,6 @@ pub struct Meter {
     pub value: u32,
     /// The maximum.
     pub max: u32,
-    /// Whether to show the value as being at a limit.
-    pub at_limit: bool,
 }
 
 impl Meter {
@@ -41,11 +38,6 @@ impl Meter {
 impl Widget for &Meter {
     fn render(self, area: Rect, buf: &mut Buffer) {
         let numbers = format!(" {}/{}", self.value.min(self.max), self.max);
-        let style = if self.at_limit {
-            theme::limit()
-        } else {
-            Style::new()
-        };
         let fixed = self.label.chars().count() + 1 + numbers.chars().count();
         let room = u16::try_from(usize::from(area.width).saturating_sub(fixed)).unwrap_or(0);
         let mut spans = vec![Span::styled(self.label.clone(), theme::dim())];
@@ -58,7 +50,7 @@ impl Widget for &Meter {
                 theme::dim(),
             ));
         }
-        spans.push(Span::styled(numbers, style));
+        spans.push(Span::raw(numbers));
         Line::from(spans).render(area, buf);
     }
 }
