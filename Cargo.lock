@@ -886,8 +886,8 @@ dependencies = [
 
 [[package]]
 name = "gaki-steam-session"
-version = "0.3.0"
-source = "git+https://github.com/Gigas002/gaki?branch=master#3b7a68191e40fefb2fc0bccfa482a406fbb019cd"
+version = "0.3.1"
+source = "git+https://github.com/Gigas002/gaki?branch=master#9b730bea61dd2673d0079bf9c48ca2a567c09b29"
 dependencies = [
  "gaki-steam-vent",
  "gaki-steam-vent-proto",
@@ -905,8 +905,8 @@ dependencies = [
 
 [[package]]
 name = "gaki-steam-stats"
-version = "0.3.0"
-source = "git+https://github.com/Gigas002/gaki?branch=master#3b7a68191e40fefb2fc0bccfa482a406fbb019cd"
+version = "0.3.1"
+source = "git+https://github.com/Gigas002/gaki?branch=master#9b730bea61dd2673d0079bf9c48ca2a567c09b29"
 dependencies = [
  "gaki-steam-vent",
  "gaki-steam-vent-proto",
@@ -917,8 +917,8 @@ dependencies = [
 
 [[package]]
 name = "gaki-steam-vent"
-version = "0.3.0"
-source = "git+https://github.com/Gigas002/gaki?branch=master#3b7a68191e40fefb2fc0bccfa482a406fbb019cd"
+version = "0.3.1"
+source = "git+https://github.com/Gigas002/gaki?branch=master#9b730bea61dd2673d0079bf9c48ca2a567c09b29"
 dependencies = [
  "base64",
  "bytes",
@@ -945,8 +945,8 @@ dependencies = [
 
 [[package]]
 name = "gaki-steam-vent-crypto"
-version = "0.3.0"
-source = "git+https://github.com/Gigas002/gaki?branch=master#3b7a68191e40fefb2fc0bccfa482a406fbb019cd"
+version = "0.3.1"
+source = "git+https://github.com/Gigas002/gaki?branch=master#9b730bea61dd2673d0079bf9c48ca2a567c09b29"
 dependencies = [
  "base64",
  "hex",
@@ -959,8 +959,8 @@ dependencies = [
 
 [[package]]
 name = "gaki-steam-vent-proto"
-version = "0.3.0"
-source = "git+https://github.com/Gigas002/gaki?branch=master#3b7a68191e40fefb2fc0bccfa482a406fbb019cd"
+version = "0.3.1"
+source = "git+https://github.com/Gigas002/gaki?branch=master#9b730bea61dd2673d0079bf9c48ca2a567c09b29"
 dependencies = [
  "protobuf",
  "protobuf-codegen",
