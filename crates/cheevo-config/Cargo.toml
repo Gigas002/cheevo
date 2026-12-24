@@ -1,0 +1,20 @@
+[package]
+name = "cheevo-config"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "cheevo's config file and settings, the same for every frontend"
+keywords.workspace = true
+repository.workspace = true
+
+[dependencies]
+dirs.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

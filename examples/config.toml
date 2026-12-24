@@ -1,0 +1,10 @@
+# cheevo's config: ~/.config/cheevo/config.toml. Every key with its default.
+
+# How unlocking is sent to Steam:
+#   "network"      over cheevo's own connection; the Steam client needn't run
+#   "steamclient"  through the running Steam client, as the game itself would; the client
+#                  must be signed in to the same account
+unlock_via = "network"
+
+# Where Steam is installed, for "steamclient". Unset, cheevo looks in the usual places.
+# steam_dir = "/home/me/.local/share/Steam"
