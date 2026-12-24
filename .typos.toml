@@ -1,4 +1,6 @@
 [default.extend-words]
 ratatui = "ratatui"
+# A field of Steam's messages.
+settor = "settor"
 [files]
 extend-exclude = [ "target/", ]

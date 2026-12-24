@@ -240,3 +240,76 @@ versions; the manifests change for a new major. **Alternatives**: full `x.y.z`
 requirements (every update edits the manifests). **Cost**: the manifests no longer state
 the lowest version the code works with; a minimal-versions resolution could pick a release
 without an API the code uses.
+
+---
+
+## 2026-12-24 Its own Steam login
+
+**Decision**: cheevo signs in itself and keeps its own token in the keyring, under the service
+`cheevo`; the user chose this. **Why**: it works without gaki, and can be revoked alone.
+**Alternatives**: sharing gaki's session (one login, but two programs renewing one token).
+**Cost**: one more device in Steam Guard's list.
+
+## 2026-12-24 Two ways to unlock, picked by `unlock_via`
+
+**Decision**: `"network"`, the default, sends the change over cheevo's connection as the Steam
+client reports it (`CMsgClientStoreUserStats2`); `"steamclient"` has the running client do it.
+The user asked for both. **Why**: the first needs no client; the second is what games do and
+what SamRewritten uses. Games and achievements are read over the network with either, so both
+show the same. **Consequence**: Steam stores achievements as bits of 32-bit stats and takes
+whole stats, so the network route always sends every bit known to be set, or it would clear
+them.
+
+## 2026-12-24 A success is what Steam shows afterwards
+
+**Decision**: after unlocking, the achievements are read again, and those still locked are
+reported as refused. **Why**: a positive answer doesn't prove that each one was taken.
+**Cost**: one more request.
+
+## 2026-12-24 `steamclient.so` runs in a child process, in the only crate with `unsafe`
+
+**Decision**: `cheevo-steamclient` starts the calling program again with a hidden argument;
+that process loads the library, unlocks and ends. The crate has its own `[lints]` table without
+`unsafe_code = "forbid"`; every other crate keeps it. **Why**: Steam ties a process to one app
+by the `SteamAppId` it started with, setting a variable in a program with threads is unsound,
+and a crash in Valve's library must not take the terminal with it. The client must be on the
+account cheevo is signed in to, or nothing is sent. **Alternatives**: a separate helper binary
+(it has to be installed and found); `steamworks-rs` (needs Valve's redistributable library, and
+the game's own app ID at build or start).
+
+## 2026-12-24 A blocking `Steam` port
+
+**Decision**: the use cases call a synchronous trait; `cheevo-steam` runs its async crates on
+its own runtime, and `cheevo-app::worker` puts it on a thread for frontends with a loop.
+**Why**: the command line does one thing after another, the TUI needs only "send a request,
+poll for events", and fakes stay a few lines. **Alternatives**: an async trait (every frontend
+would need a runtime).
+
+## 2026-12-24 The config in `cheevo-config`
+
+**Decision**: the file, the settings and their merging are one crate that both binaries use.
+**Why**: the two programs must read the same file the same way, and the use cases read no
+config (ARCHITECTURE.md §1.1). **Alternatives**: a copy in each binary.
+
+## 2026-12-24 gaki's Steam crates, from git
+
+**Decision**: `gaki-steam-session`, `gaki-steam-stats`, `gaki-steam-vent` and
+`gaki-steam-vent-proto` from gaki's `master`. **Why**: they are made for this and aren't on
+crates.io. `Cargo.lock` pins the commit; `cargo update` moves it. **Cost**: cheevo can't be
+published on crates.io while they aren't, so that job in `deploy.yml` is commented out.
+
+## 2026-12-24 Dependencies
+
+- `clap`: the command lines. `dirs`: the config, state and cache directories.
+- `libloading`: loads `steamclient.so`; the standard library can't.
+- `qrcode` (without its image features): the sign-in code. It is complete and has no
+  dependencies left; drawing it ourselves would mean writing its error correction.
+- `rpassword`: reads a password without showing it.
+- `serde` and `toml`: the config file. `thiserror`: error types. `tokio`: runs gaki's crates.
+- `tracing` and `tracing-subscriber`: the logs, which gaki's crates write too.
+
+## 2026-12-24 Licenses
+
+cheevo is GPL-3.0-only, as gaki's crates and SamRewritten are. `deny.toml` therefore also
+allows GPL-3.0-only, and for gaki's crates `CDLA-Permissive-2.0` (Mozilla's root certificates,
+`webpki-roots`) and `CC0-1.0`, both permissive.

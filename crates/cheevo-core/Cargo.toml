@@ -7,9 +7,8 @@ description = "cheevo's domain: rules and state, no IO"
 keywords.workspace = true
 repository.workspace = true
 
-[features]
-default = []
-extra = []
+[dependencies]
+thiserror.workspace = true
 
 [lints]
 workspace = true

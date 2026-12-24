@@ -6,19 +6,38 @@ resolver = "3"
 edition = "2024"
 license = "GPL-3.0-only"
 description = "Unlock Steam achievements from the terminal"
-keywords = []
+keywords = ["steam", "achievements", "tui", "cli"]
 repository = "https://github.com/Gigas002/cheevo"
 version = "0.1.0"
 
 [workspace.dependencies]
 # The workspace's own crates (docs/ARCHITECTURE.md §2, crates/README.md).
 cheevo-app = { path = "crates/cheevo-app", version = "0.1" }
+cheevo-config = { path = "crates/cheevo-config", version = "0.1" }
 cheevo-core = { path = "crates/cheevo-core", version = "0.1" }
+cheevo-steam = { path = "crates/cheevo-steam", version = "0.1" }
+cheevo-steamclient = { path = "crates/cheevo-steamclient", version = "0.1" }
 cheevo-tui-ui = { path = "crates/cheevo-tui-ui", version = "0.1" }
 
+# gaki's Steam protocol crates: the login, achievements, the network client (DECISIONS.md)
+gaki-steam-session = { git = "https://github.com/Gigas002/gaki", branch = "master", version = "0.3" }
+gaki-steam-stats = { git = "https://github.com/Gigas002/gaki", branch = "master", version = "0.3" }
+gaki-steam-vent = { git = "https://github.com/Gigas002/gaki", branch = "master", version = "0.3" }
+gaki-steam-vent-proto = { git = "https://github.com/Gigas002/gaki", branch = "master", version = "0.3" }
+
+clap = { version = "4", features = ["derive"] }
+dirs = "6"
+libloading = "0.9"
+qrcode = { version = "0.15", default-features = false }
 ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+rpassword = "7"
+serde = { version = "1", features = ["derive"] }
 tempfile = "3"
 thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "time"] }
+toml = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
 [workspace.lints.rust]
 missing_docs = "warn"

@@ -131,7 +131,8 @@ crates/
 Names are the project's: an existing `lib<name>` or `<name>-cli` keeps its name, as long as
 the layers stay apart. Shared dependency versions live in `[workspace.dependencies]`, the
 workspace's own crates included; crates use `name.workspace = true`. Every crate has
-`[lints] workspace = true`.
+`[lints] workspace = true`, but for `cheevo-steamclient`, the only one with `unsafe` code
+(DECISIONS.md, 2026-12-24).
 
 ---
 
