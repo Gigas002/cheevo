@@ -1,0 +1,27 @@
+[package]
+name = "cheevo-steam"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "cheevo's connection to Steam: its login, the library, achievements, unlocking"
+keywords.workspace = true
+repository.workspace = true
+
+[dependencies]
+cheevo-app.workspace = true
+cheevo-config.workspace = true
+cheevo-core.workspace = true
+cheevo-steamclient.workspace = true
+dirs.workspace = true
+gaki-steam-session.workspace = true
+gaki-steam-stats.workspace = true
+gaki-steam-vent.workspace = true
+gaki-steam-vent-proto.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true
