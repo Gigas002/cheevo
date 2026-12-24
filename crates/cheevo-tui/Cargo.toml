@@ -1,0 +1,25 @@
+[package]
+name = "cheevo-tui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "cheevo in a terminal: pick a game, unlock its achievements"
+keywords.workspace = true
+repository.workspace = true
+
+[dependencies]
+cheevo-app.workspace = true
+cheevo-config.workspace = true
+cheevo-core.workspace = true
+cheevo-steam.workspace = true
+cheevo-tui-ui.workspace = true
+clap.workspace = true
+ratatui.workspace = true
+thiserror.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

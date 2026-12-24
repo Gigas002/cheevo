@@ -337,6 +337,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "cheevo-tui"
+version = "0.1.0"
+dependencies = [
+ "cheevo-app",
+ "cheevo-config",
+ "cheevo-core",
+ "cheevo-steam",
+ "cheevo-tui-ui",
+ "clap",
+ "ratatui",
+ "tempfile",
+ "thiserror 2.0.24",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "cheevo-tui-ui"
 version = "0.1.0"
 dependencies = [
