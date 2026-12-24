@@ -84,6 +84,8 @@ fn nothing_is_sent_before_the_yes() {
         "the choice stays"
     );
     screen.key(Key::Enter);
+    assert_eq!(screen.key(Key::Enter), Action::None, "only y is a yes");
+    assert!(screen.reviewing);
     assert_eq!(screen.key(Key::Char('y')), unlock(&["B"]));
     assert!(shown(&screen).contains("Unlocking"));
 }
@@ -100,7 +102,7 @@ fn only_what_can_be_unlocked_is_chosen() {
     screen.key(Key::Char('a'));
     screen.key(Key::Char('u'));
     assert_eq!(
-        screen.key(Key::Enter),
+        screen.key(Key::Char('y')),
         unlock(&["B", "A"]),
         "the game's order"
     );

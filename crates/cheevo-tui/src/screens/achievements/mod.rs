@@ -164,7 +164,8 @@ impl Achievements {
 
     fn review_key(&mut self, key: Key) -> Action {
         match key {
-            Key::Char('y') | Key::Enter => {
+            // Not Enter, which opens the dialog: pressed twice it would unlock unread.
+            Key::Char('y') => {
                 self.reviewing = false;
                 self.busy = Some(Busy::Unlocking);
                 self.notice = None;
