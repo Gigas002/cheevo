@@ -1,0 +1,21 @@
+[package]
+name = "cheevo-steamclient"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Unlocks Steam achievements through the running client's steamclient.so"
+keywords.workspace = true
+repository.workspace = true
+
+[dependencies]
+libloading.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+# As the workspace's, but for `unsafe_code`: calling into steamclient.so needs it, and this is
+# the only crate that may (docs/DECISIONS.md).
+[lints.rust]
+missing_docs = "warn"
+unsafe_op_in_unsafe_fn = "deny"
