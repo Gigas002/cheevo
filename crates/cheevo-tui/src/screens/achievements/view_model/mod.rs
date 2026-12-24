@@ -105,14 +105,18 @@ fn row(a: &Achievement, chosen: bool) -> Row {
 
 fn review(screen: &Achievements) -> Dialog {
     let how = match screen.via {
-        UnlockVia::Network => "over cheevo's connection to Steam",
-        UnlockVia::SteamClient => "through the running Steam client",
+        UnlockVia::Network => "Over cheevo's connection to Steam",
+        UnlockVia::SteamClient => "Through the running Steam client",
     };
-    let first = format!("In {}, {how}. cheevo can't undo it.", screen.game.name);
+    // The name last and on its own: it can be too long for the dialog.
+    let about = [
+        format!("{how}. cheevo can't undo it."),
+        format!("In {}:", screen.game.name),
+    ];
     let names = screen.to_unlock().map(|a| format!("  {}", a.name));
     Dialog {
         title: format!("Unlock {}?", screen.chosen.len()),
-        lines: [first, String::new()].into_iter().chain(names).collect(),
+        lines: about.into_iter().chain(names).collect(),
         hints: vec![Hint::new("y", "unlock"), Hint::new("n", "cancel")],
     }
 }

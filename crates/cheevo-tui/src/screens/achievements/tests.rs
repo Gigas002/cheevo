@@ -169,3 +169,16 @@ fn showing_only_the_locked_keeps_the_cursor_on_a_row() {
         "{text}"
     );
 }
+
+#[test]
+fn a_long_game_name_never_hides_the_warning() {
+    let game = Game::new(620, &"Long Name ".repeat(12));
+    for via in [UnlockVia::Network, UnlockVia::SteamClient] {
+        let mut screen = Achievements::new(game.clone(), via);
+        screen.loaded(Ok(achievements()));
+        screen.key(Key::Char('a'));
+        screen.key(Key::Char('u'));
+        let text = shown(&screen);
+        assert!(text.contains("cheevo can't undo it."), "{text}");
+    }
+}
