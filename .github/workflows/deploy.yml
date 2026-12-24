@@ -13,7 +13,7 @@ env:
   CARGO_TERM_COLOR: always
   # Crates to build, and to publish in dependency order.
   BINARY_CRATES: '["cheevo", "cheevo-tui"]'
-  PUBLISH_CRATES: '["cheevo-core", "cheevo-app", "cheevo-tui-ui", "cheevo", "cheevo-tui"]'
+  PUBLISH_CRATES: '["cheevo-core", "cheevo-app", "cheevo-config", "cheevo-steamclient", "cheevo-steam", "cheevo-tui-ui", "cheevo", "cheevo-tui"]'
 
 jobs:
   configure:
@@ -75,22 +75,24 @@ jobs:
           files: "*.tar.gz"
           generate_release_notes: true
 
-  publish-crates-io:
-    needs: [configure, github-release]
-    strategy:
-      max-parallel: 1
-      matrix:
-        package: ${{ fromJSON(needs.configure.outputs.publish) }}
-
-    name: publish (${{ matrix.package }})
-    runs-on: ubuntu-latest
-    if: github.event_name == 'push'
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: dtolnay/rust-toolchain@stable
-
-      - name: Publish crate
-        run: cargo publish -p ${{ matrix.package }}
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+  # crates.io publishing is off: gaki's crates come from git (docs/DECISIONS.md), so a tag makes
+  # the GitHub release only. Uncomment this job once they are on crates.io.
+  # publish-crates-io:
+  #   needs: [configure, github-release]
+  #   strategy:
+  #     max-parallel: 1
+  #     matrix:
+  #       package: ${{ fromJSON(needs.configure.outputs.publish) }}
+  #
+  #   name: publish (${{ matrix.package }})
+  #   runs-on: ubuntu-latest
+  #   if: github.event_name == 'push'
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #
+  #     - uses: dtolnay/rust-toolchain@stable
+  #
+  #     - name: Publish crate
+  #       run: cargo publish -p ${{ matrix.package }}
+  #       env:
+  #         CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}

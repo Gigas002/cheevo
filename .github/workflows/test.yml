@@ -43,7 +43,7 @@ jobs:
       fail-fast: false
       matrix:
         # The crates to report coverage for.
-        package: [cheevo-core, cheevo-app, cheevo, cheevo-tui-ui, cheevo-tui]
+        package: [cheevo-core, cheevo-app, cheevo-config, cheevo-steamclient, cheevo-steam, cheevo, cheevo-tui-ui, cheevo-tui]
 
     name: codecov (${{ matrix.package }})
     runs-on: ubuntu-latest
