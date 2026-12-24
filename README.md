@@ -24,6 +24,9 @@ there and never in a file.
 cheevo-tui
 ```
 
+To look around first, `cheevo-tui --demo` has made-up games and achievements: no sign-in,
+nothing is read from or sent to Steam, and what you unlock is locked again the next time.
+
 The first start shows a QR code to scan with the Steam app on your phone. To sign in with a
 password instead, run `cheevo login --user <ACCOUNT>` once: both programs share the login.
 

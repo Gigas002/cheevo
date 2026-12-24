@@ -8,7 +8,10 @@ use cheevo_app::Error;
 use cheevo_app::worker::{Event, Jobs, Request};
 use cheevo_config::UnlockVia;
 use cheevo_core::Game;
+use cheevo_tui_ui::tokens::theme;
 use ratatui::Frame;
+use ratatui::layout::Margin;
+use ratatui::text::Line;
 
 use crate::ui::input::Key;
 use crate::ui::{Flow, Screen};
@@ -53,6 +56,7 @@ pub struct Screens {
     // Kept while a game shows, so going back finds the search and the cursor as they were.
     games: Games,
     via: UnlockVia,
+    demo: bool,
     now: Duration,
 }
 
@@ -64,6 +68,7 @@ impl Screens {
             showing: Showing::Games,
             games: Games::default(),
             via,
+            demo: false,
             now: Duration::ZERO,
         };
         if signed_in {
@@ -72,6 +77,11 @@ impl Screens {
             screens.sign_in();
         }
         screens
+    }
+
+    /// Marks every screen as the demo's.
+    pub fn demo(self) -> Self {
+        Self { demo: true, ..self }
     }
 
     /// Draws the screen that shows.
@@ -86,6 +96,11 @@ impl Screens {
             Showing::Achievements(a) => {
                 achievements::view::draw(&achievements::view_model::build(a, self.now), frame);
             }
+        }
+        if self.demo {
+            let top = frame.area().rows().next().unwrap_or_default();
+            let mark = Line::styled(" demo ", theme::chosen()).right_aligned();
+            frame.render_widget(mark, top.inner(Margin::new(1, 0)));
         }
     }
 

@@ -3,6 +3,7 @@
 //! frontend's thread.
 
 pub mod clock;
+pub mod demo;
 pub mod error;
 pub mod qr;
 pub mod steam;
@@ -10,6 +11,7 @@ pub mod unlock;
 pub mod worker;
 
 pub use clock::{Clock, ManualClock, SystemClock};
+pub use demo::Demo;
 pub use error::Error;
 pub use steam::{Password, QrEvent, Steam};
 pub use unlock::{Outcome, library, unlock};

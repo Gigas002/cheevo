@@ -9,6 +9,10 @@ use clap::Parser;
 #[derive(Debug, Parser)]
 #[command(name = "cheevo-tui", version)]
 pub struct Cli {
+    /// Try it with made-up games: no sign-in, and nothing is read from or sent to Steam
+    #[arg(long)]
+    pub demo: bool,
+
     /// Config file to read instead of ~/.config/cheevo/config.toml
     #[arg(long, value_name = "FILE")]
     pub config: Option<PathBuf>,

@@ -10,6 +10,8 @@ May depend on: `cheevo-core` ([crates/README.md](../README.md)).
   unlocking) and `FakeSteam`. The real one is `cheevo-steam`.
 - [`unlock`](src/unlock/mod.rs): `library` and `unlock`, which reads the state, sends what is
   locked, and reads again to say what Steam really unlocked.
+- [`demo`](src/demo/mod.rs): `Demo`, a made-up `Steam` to try a frontend with, account and network
+  untouched.
 - [`worker`](src/worker/mod.rs): the use cases on a thread, for a frontend with a loop:
   requests go in, events come out (the `Jobs` port).
 - [`qr`](src/qr/mod.rs): a QR code as lines of text.

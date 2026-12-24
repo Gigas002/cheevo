@@ -4,7 +4,7 @@
 use std::io::{self, IsTerminal};
 
 use cheevo_app::worker::Worker;
-use cheevo_app::{Steam, SystemClock};
+use cheevo_app::{Demo, Steam, SystemClock};
 use cheevo_config::Settings;
 use cheevo_steam::{Network, Paths};
 
@@ -27,12 +27,19 @@ pub fn run(cli: &Cli) -> Result<(), Error> {
     let file = cheevo_config::load(cli.config.as_deref(), default.as_deref())?;
     let settings = Settings::resolve(cli.overrides(), file);
     logger::init(cli.log_file.as_deref())?;
-    let paths = Paths::of_user().ok_or(Error::NoHome)?;
-    let steam = Network::new(paths, settings.clone())?;
+    let steam: Box<dyn Steam> = if cli.demo {
+        Box::new(Demo::default())
+    } else {
+        let paths = Paths::of_user().ok_or(Error::NoHome)?;
+        Box::new(Network::new(paths, settings.clone())?)
+    };
     let signed_in = steam.account().is_some();
-    let worker = Worker::start(Box::new(steam));
+    let worker = Worker::start(steam);
 
     let mut screens = Screens::new(Box::new(worker), signed_in, settings.unlock_via);
+    if cli.demo {
+        screens = screens.demo();
+    }
     let mut terminal = ratatui::init();
     let clock = SystemClock::start();
     let result = ui::run(&mut screens, &mut input::Terminal, &clock, &mut |s| {

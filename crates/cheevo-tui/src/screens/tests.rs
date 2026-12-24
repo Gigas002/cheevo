@@ -131,3 +131,19 @@ fn the_cursor_stays_in_the_list() {
     assert_eq!(move_cursor(Key::Home, 2, 3), Some(0));
     assert_eq!(move_cursor(Key::Char('x'), 1, 3), None);
 }
+
+#[test]
+fn the_demo_says_so_on_every_screen() {
+    let mut test = Test::new(true);
+    assert!(!test.shown().contains(" demo "));
+    test.screens = test.screens.demo();
+    let first = |shown: String| shown.lines().next().unwrap().to_owned();
+    assert!(first(test.shown()).ends_with(" demo ┐"));
+    test.event(Event::Games(Ok(vec![portal()])));
+    test.key(Key::Enter);
+    let line = first(test.shown());
+    assert!(
+        line.contains(" Portal 2 ") && line.ends_with(" demo ┐"),
+        "{line}"
+    );
+}
